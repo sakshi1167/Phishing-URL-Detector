@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+**/.venv/
+**/venv/
+**/env/
+**/ENV/
+.python-version
+
+# Downloaded datasets and generated model artifacts (keep documentation)
+dataset/**
+!dataset/README.md
+models/**
+*.joblib
+*.pickle
+*.pkl
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# Local tooling and editor files
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
