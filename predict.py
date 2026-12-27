@@ -47,7 +47,7 @@ def predict_url(url: str, model_path: Path = MODEL_PATH) -> dict[str, object]:
         prediction = "Potentially phishing"
         risk = "High" if phishing_probability >= 0.75 else "Elevated"
     else:
-        prediction = "No strong phishing indicators detected"
+        prediction = "Classified as legitimate"
         risk = "Moderate" if phishing_probability >= 0.25 else "Lower"
 
     return {
@@ -73,7 +73,10 @@ def main() -> None:
     print(f"URL: {result['url']}")
     print(f"Prediction: {result['prediction']}")
     print(f"Risk indicator: {result['risk']}")
-    print(f"Phishing probability: {result['phishing_probability']:.1%}")
+    print(
+        "Model phishing score (not calibrated): "
+        f"{result['phishing_probability']:.1%}"
+    )
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ for further human review.
 - Seventeen URL-only features, including URL length, punctuation, hostname
   structure, IP-address presence, suspicious terms, HTTPS, URL-shortener
   presence, query parameters, and percent encoding.
-- Random Forest classification and phishing probability.
+- Random Forest classification and an uncalibrated phishing score.
 - Risk-level indicator and feature inspection.
 - Accuracy, phishing precision, phishing recall, phishing F1-score, and a
   confusion matrix from the held-out test set.
@@ -150,6 +150,20 @@ metrics, and generated charts are intentionally ignored by Git; regenerate
 them locally with the instructions below. Model confidence is not a guarantee
 of website safety.
 
+### Generalization limitation found during verification
+
+The held-out UCI metrics do not guarantee good behavior on every kind of URL.
+In a local spot-check, five short root URLs commonly used as benign examples
+(`example.com`, `example.org`, `www.google.com`, `github.com`, and
+`www.microsoft.com`) were all classified as potentially phishing with a 100% model
+score. These predictions are false positives for the intended examples and
+show that short, previously unseen URL shapes may be poorly represented by the
+training data. The Random Forest score is not calibrated confidence. Do not
+use this model alone to block sites or declare destinations safe. Improving
+this limitation requires representative external benign/phishing examples,
+domain-aware validation, and threshold/calibration work—not a hardcoded
+allowlist.
+
 ## Installation
 
 Requirements: Python 3.10 or newer and Windows PowerShell (commands below) or
@@ -198,7 +212,7 @@ label. Do not open suspicious URLs to test this project.
 Add a screenshot after running the application, for example:
 
 ```markdown
-![Phishing URL Detector dashboard](docs/dashboard.png)
+![Phishing URL Detector dashboard]("C:\Users\Sakshi\OneDrive\Pictures\Screenshots\Screenshot 2026-12-27 211646.png")
 ```
 
 ## Security and privacy notes

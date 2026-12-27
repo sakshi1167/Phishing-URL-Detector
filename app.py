@@ -199,13 +199,16 @@ if result := st.session_state.get("latest_result"):
     if result["label"] == 0:
         category = "Potentially phishing"
         icon = "⚠️"
-        risk_color = "#ff747c"
-        risk_detail = "Suspicious patterns detected. Verify through trusted security channels."
+        risk_detail = (
+            "The classifier flagged this URL. Verify it independently; this is not proof "
+            "that the destination is malicious."
+        )
     else:
         category = "Classified as legitimate"
         icon = "✓"
-        risk_color = "#f4c46a"
-        risk_detail = "No strong phishing indicators detected; this does not establish safety."
+        risk_detail = (
+            "This is the classifier's label, not a verification of the destination's safety."
+        )
     with result_column:
         st.markdown(
             f'<div class="result-card"><div class="eyebrow">Model classification</div>'
@@ -216,7 +219,10 @@ if result := st.session_state.get("latest_result"):
         )
     with score_column:
         st.metric("Risk level", result["risk"])
-        st.progress(result["phishing_probability"], text="Phishing probability")
+        st.progress(
+            result["phishing_probability"],
+            text="Model phishing score (not calibrated)",
+        )
 
     feature_column, feature_summary_column = st.columns([1.35, 1], gap="large")
     with feature_column:
@@ -299,7 +305,7 @@ with history_column:
                         else "Classified as legitimate"
                     ),
                     "Risk": item["risk"],
-                    "Phishing probability": f"{item['phishing_probability']:.1%}",
+                    "Model phishing score": f"{item['phishing_probability']:.1%}",
                 }
                 for item in history
             ],
