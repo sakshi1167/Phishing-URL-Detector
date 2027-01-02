@@ -1,0 +1,89 @@
+{
+  "dataset": "UCI PhiUSIIL Phishing URL Dataset",
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+  "target_labels": {
+    "0": "phishing",
+    "1": "legitimate"
+  },
+  "random_state": 42,
+  "test_size": 0.2,
+  "split_strategy": "GroupShuffleSplit by normalized hostname",
+  "dataset_rows": {
+    "input_rows": 235795,
+    "rows_missing_url_or_label": 0,
+    "duplicate_urls_removed": 425,
+    "rows_used": 235370
+  },
+  "train_rows": 187856,
+  "test_rows": 47514,
+  "train_host_count": 176061,
+  "test_host_count": 44016,
+  "train_test_host_overlap": 0,
+  "feature_count": 17,
+  "features": [
+    "url_length",
+    "dot_count",
+    "hyphen_count",
+    "special_char_count",
+    "has_ip_address",
+    "suspicious_word_count",
+    "subdomain_count",
+    "uses_https",
+    "is_shortened_url",
+    "has_at_symbol",
+    "digit_count",
+    "query_parameter_count",
+    "path_length",
+    "hostname_length",
+    "has_port",
+    "has_fragment",
+    "percent_encoded_count"
+  ],
+  "class_distribution": {
+    "phishing": 100520,
+    "legitimate": 134850
+  },
+  "evaluation": {
+    "accuracy": 0.9958328071726228,
+    "precision_phishing": 0.9982812806914162,
+    "recall_phishing": 0.992045676361507,
+    "f1_phishing": 0.9951537105933033,
+    "classification_report": {
+      "phishing": {
+        "precision": 0.9982812806914162,
+        "recall": 0.992045676361507,
+        "f1-score": 0.9951537105933033,
+        "support": 20492.0
+      },
+      "legitimate": {
+        "precision": 0.9939963167587477,
+        "recall": 0.9987047590851899,
+        "f1-score": 0.996344975263974,
+        "support": 27022.0
+      },
+      "accuracy": 0.9958328071726228,
+      "macro avg": {
+        "precision": 0.9961387987250819,
+        "recall": 0.9953752177233484,
+        "f1-score": 0.9957493429286386,
+        "support": 47514.0
+      },
+      "weighted avg": {
+        "precision": 0.9958443506205197,
+        "recall": 0.9958328071726228,
+        "f1-score": 0.9958312025731589,
+        "support": 47514.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        20329,
+        163
+      ],
+      [
+        35,
+        26987
+      ]
+    ]
+  }
+}
